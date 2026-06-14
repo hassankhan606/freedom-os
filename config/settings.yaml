@@ -1,0 +1,27 @@
+# AI-OS Configuration
+# ====================
+# All settings here are optional. AI-OS works fully without any API keys
+# using its built-in skills (weather, search, system info, notes, etc.)
+# and falls back gracefully if no LLM backend is configured.
+
+llm:
+  # Local LLM via Ollama (recommended -- 100% free, private, unlimited)
+  # Install: https://ollama.ai  then run: ollama pull llama3 && ollama serve
+  ollama_url: "http://localhost:11434"
+  ollama_model: "llama3"
+
+  # Optional free-tier cloud fallbacks (leave blank to skip)
+  # Get a free Groq key: https://console.groq.com
+  groq_api_key: ""
+  # Get a free Hugging Face token: https://huggingface.co/settings/tokens
+  hf_api_key: ""
+
+  system_prompt: >
+    You are AI-OS, a free, open, locally-run AI operating system assistant.
+    Be helpful, concise, and accurate.
+
+scheduler:
+  check_interval_seconds: 30
+
+workspace:
+  path: "~/AI-OS-Workspace"
